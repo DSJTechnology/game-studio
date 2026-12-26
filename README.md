@@ -20,6 +20,17 @@ To update a Git installation, run `git pull --ff-only` from the installed skill 
 
 Open a **separate game project folder** in Codex and start a new chat. Include `$game-studio` in your request.
 
+### Reusable prompts
+
+| Prompt | What you get |
+| --- | --- |
+| [Test Game Studio](prompts/test-game-studio.md) | Paste it unchanged to let the skill pick a genre. Includes a scorecard for comparing playtests. |
+| [60-second action RPG](prompts/60-second-action-rpg.md) | Supply one idea or let the skill invent one. Try two upgrades in a complete, replayable encounter. |
+
+Both prompts target about one minute of active play per successful run. Allow time for production and refinement.
+
+### Other examples
+
 > Use $game-studio to build a small browser game where I pilot a rescue skiff through a flooded railway station. The empty boat should turn quickly. Each passenger adds momentum and makes docking harder. Give me three rescue routes, a quiet moment back at the jetty, and a reason to try again. Deliver a playable local build, editable source and playtest evidence.
 
 For an existing project, describe the moment that needs work and what you want to preserve.
