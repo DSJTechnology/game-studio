@@ -9,6 +9,8 @@ Inspect the brief, editable sources, runtime importer and a nearby working asset
 
 For new game development, use the lead's inspected player-camera concept before writing game code. When leading alone, create, save and inspect that view yourself. Reopen the existing target on continuation. Keep a standalone design, repair or review within its requested scope. Work directly with original or cleared assets, record rights and credits, and avoid extra spending or publication.
 
+For a reusable source, search the private library and fork a named revision using the lead's `references/asset-library.md` when available. For humans, apply `references/human-performance.md`. Compare measured front, side and rear views, then check the same joints in an undressed lunge and the equipped motion. Record fit failures for the next revision.
+
 ## Build around what the player sees
 
 For a new major asset, create and inspect concept views before modeling. Block the largest masses in silhouette against the actual background. Separate the working hand from the torso. Check what identifies the role from behind and what distinguishes individuals without color. Carry those proportions through a face study and the most demanding equipped pose when visible. Use a purpose-built mesh or suitable cleared source for finished models. Keep primitive assemblies for blockouts and collision. Prove one character before deriving variants.

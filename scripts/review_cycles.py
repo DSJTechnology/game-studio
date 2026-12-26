@@ -2,7 +2,7 @@
 
 python review_cycles.py review/log.json --init
 python review_cycles.py review/rpg.json --init --party-rpg
-python review_cycles.py review/action.json --init --scene impact --scene stealth
+python review_cycles.py review/action.json --init --armed-hero --scene impact --scene stealth
 python review_cycles.py review/log.json --release --report review.html
 
 A successful check covers record structure and linked files only. It cannot prove
@@ -45,14 +45,18 @@ VERSION = 4
 LEGACY_SCENES = ("core", "pressure")
 BASE_SCENES = ("core", "contrast", "everyday", "pressure")
 PARTY_SCENES = ("character", "dialogue", "hub", "party", "loadout")
-CONTROL_SCENES = (*BASE_SCENES, "impact", "stealth")
+HERO_SCENES = ("hero_walk", "hero_jog", "hero_guard", "hero_hit", "hero_miss", "hero_hurt")
+CONTROL_SCENES = (*BASE_SCENES, "impact", "stealth", *HERO_SCENES)
 SCENES = (*CONTROL_SCENES, *PARTY_SCENES, "payoff")
 FEEL = {"intent": "Intended experience", "comparison": "Player comparison",
         "world": "Everyday life and world response", "comfort": "Repeated use and comfort"}
 SCENE_LABELS = {"core": "Signature action", "contrast": "Matched comparison",
                 "everyday": "Everyday interaction", "pressure": "Under pressure",
                 "impact": "Impact and recovery", "stealth": "Stealth and detection",
-                "payoff": "Payoff and return", "loadout": "Equipment and bindings"}
+                "payoff": "Payoff and return", "loadout": "Equipment and bindings",
+                "hero_walk": "Slow walk", "hero_jog": "Jog", "hero_guard": "Entering guard",
+                "hero_hit": "Hero lands a strike", "hero_miss": "Hero misses",
+                "hero_hurt": "Hero takes damage"}
 OUTCOMES = {
     "everyday": {"interrupt_retry": "Interruption and retry"},
     "pressure": {"readability": "Cue understood before acting", "resolution": "Cause and consequence"},
@@ -62,19 +66,28 @@ OUTCOMES = {
     "hub": {"services": "Using a service and finding the way back"},
     "party": {"execution": "Who carried out the order", "autonomy": "What everyone else did"},
     "loadout": {"discover": "Unaided discovery", "change": "Change, cancel and use after reload"},
+    "hero_walk": {"footwork": "Walking foot plants and weight transfer", "carry": "Travel grip and arm swing"},
+    "hero_jog": {"footwork": "Jogging push-off and landing", "carry": "Weapon and shoulder motion at speed"},
+    "hero_guard": {"transition": "Hero's change of weight and weapon position on entering guard"},
+    "hero_hit": {"contact": "How the hero drives and checks the weapon", "recovery": "Rebalance after contact"},
+    "hero_miss": {"follow_through": "Hero's momentum beyond the target", "recovery": "Regaining control after a miss"},
+    "hero_hurt": {"damage": "Damage received and the hero's interrupted pose", "recovery": "Hero's return to control"},
 }
 VIDEO = {".mp4", ".webm", ".mov"}
 
 
-def blank(scenes=(), party_rpg=False):
+def blank(scenes=(), party_rpg=False, armed_hero=False):
     profile = "party-rpg" if party_rpg else "general"
-    required = list(dict.fromkeys([*BASE_SCENES, "payoff", *(PARTY_SCENES if party_rpg else ()), *scenes]))
+    required = list(dict.fromkeys([*BASE_SCENES, "payoff", *(PARTY_SCENES if party_rpg else ()),
+                                   *(HERO_SCENES if armed_hero else ()), *scenes]))
     start = datetime.now(timezone.utc).isoformat(timespec="seconds")
     moments = {}
     for key in required:
         row = dict(clip="", at=None, through=None, seen="", heard="", verified=False)
         if key in CONTROL_SCENES:
             row["control"] = ""
+        if key in HERO_SCENES:
+            row["actor"] = ""
         row.update(dict.fromkeys(OUTCOMES.get(key, {}), ""))
         if key == "dialogue":
             row["unskipped"] = False
@@ -83,6 +96,8 @@ def blank(scenes=(), party_rpg=False):
                       critique="", retest="", early_review="", mix="live", silence_reason="",
                       feel={**dict.fromkeys(FEEL, ""), "verified": False},
                       profile=profile, required=required, scenes=moments)
+    if armed_hero:
+        production.update(armed_hero=True, hero_actor="")
     marker = Path(__file__).resolve().parents[1] / "VERSION"
     studio_version = marker.read_text(encoding="utf-8").strip() if marker.is_file() else None
     return dict(version=VERSION, studio_version=studio_version,
@@ -161,6 +176,14 @@ def production_review(data, field, asset, link, digests, problems, version):
         if profile not in ("general", "party-rpg"):
             problems.append("Production needs a general or party-rpg profile")
         mandatory = (*BASE_SCENES, "payoff", *(PARTY_SCENES if profile == "party-rpg" else ()))
+    hero_actor, hero_ranges = "", {}
+    if (data.get("armed_hero", False) is not False or "hero_actor" in data or
+            any(key in required or key in scenes for key in HERO_SCENES)):
+        if version < 4 or data.get("armed_hero") is not True:
+            problems.append("Armed hero scenes require a v4 log with production.armed_hero set to true")
+        mandatory = (*mandatory, *HERO_SCENES)
+        hero_actor = field(data, "hero_actor", "Production")
+        line("Armed hero", hero_actor)
     items.append("<h3>Recorded moments</h3>")
     for key in dict.fromkeys([*mandatory, *required, *scenes]):
         initial = len(problems)
@@ -175,6 +198,11 @@ def production_review(data, field, asset, link, digests, problems, version):
         heard = "" if silent else field(row, "heard", tag)
         control = field(row, "control", tag) if review_feel and key in CONTROL_SCENES else ""
         outcomes = ""
+        if key in HERO_SCENES:
+            actor = field(row, "actor", tag)
+            if actor and hero_actor and normalize(actor) != normalize(hero_actor):
+                problems.append(f"{tag} actor must match production.hero_actor")
+            outcomes += f"<br><b>Playable actor</b> · {escape(actor or 'Pending')}"
         if version >= 4:
             for name, heading in OUTCOMES.get(key, {}).items():
                 detail = field(row, name, tag)
@@ -214,6 +242,12 @@ def production_review(data, field, asset, link, digests, problems, version):
                         raise ValueError("capture the action through its outcome across multiple frames")
                     if info["changes"][stop - 1] == info["changes"][frame]:
                         raise ValueError("the selected interval contains only a still frame")
+                    if key in HERO_SCENES:
+                        ranges = hero_ranges.setdefault(key_hash, [])
+                        for start, end, other in ranges:
+                            if at < end and through > start:
+                                raise ValueError(f"choose a hero interval that does not overlap {other}")
+                        ranges.append((at, through, key))
                     fragment += f",{through}"
                     timestamp += "–" + f"{through:.3f}".rstrip("0").rstrip(".")
                 used.add((key_hash, frame))
@@ -413,10 +447,12 @@ def main():
     mode.add_argument("--report", help="New HTML filename beside the log, including for partial reviews")
     parser.add_argument("--release", action="store_true", help="Require the current evidence format for delivery")
     parser.add_argument("--party-rpg", action="store_true", help="Include character, dialogue, hub, party and loadout scenes")
-    parser.add_argument("--scene", choices=SCENES, action="append", default=[], help="Add a review scene at initialization")
+    parser.add_argument("--armed-hero", action="store_true", help="Require a playable hero's movement, strikes and damage response")
+    parser.add_argument("--scene", choices=[s for s in SCENES if s not in HERO_SCENES],
+                        action="append", default=[], help="Add a review scene at initialization")
     args = parser.parse_args()
-    if (args.party_rpg or args.scene) and not args.init:
-        parser.error("--party-rpg and --scene are for --init")
+    if (args.party_rpg or args.armed_hero or args.scene) and not args.init:
+        parser.error("--party-rpg, --armed-hero and --scene are for --init")
     if args.release and args.init:
         parser.error("--release checks an existing log")
     path = args.log.resolve()
@@ -425,7 +461,7 @@ def main():
     if args.init:
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("x", encoding="utf-8") as out:
-            json.dump(blank(args.scene, args.party_rpg), out, indent=2)
+            json.dump(blank(args.scene, args.party_rpg, args.armed_hero), out, indent=2)
         print(path)
         return 0
     record = json.loads(path.read_text(encoding="utf-8-sig"))
@@ -449,6 +485,7 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     try:
         sys.exit(main())
     except (OSError, ValueError, RuntimeError) as exc:

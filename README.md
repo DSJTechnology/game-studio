@@ -4,6 +4,12 @@ Seven Codex skills for building and playtesting original 2D and 3D games. Start 
 
 [Releases](https://github.com/DSJTechnology/game-studio/releases) · [Changelog](CHANGELOG.md) · [Production workflow](SKILL.md) · [Game feel](references/immersion.md) · [Release checks](references/quality-cycles.md)
 
+## Reuse assets and test human motion
+
+The [private asset library](references/asset-library.md) keeps editable revisions and dependencies outside the skill. Search with `python -B scripts/asset_library.py search`. For optional [NVIDIA SimReady](https://huggingface.co/datasets/nvidia/simready-assets) discovery run `python -B scripts/simready.py index` once, then `python -B scripts/simready.py search wooden crate`. Search stays offline. The optional `fetch` command retrieves one named package with a size limit. Check its terms and credits before importing.
+
+For [human performance](references/human-performance.md), compare a moving character in matched views. Games with all six armed player actions use `python -B scripts/review_cycles.py review/log.json --init --armed-hero` to initialize [separate evidence](references/quality-cycles.md#real-time-release-evidence) for walking, jogging, guard, hit, miss and incoming damage.
+
 ## Which version am I using?
 
 The [VERSION](VERSION) file identifies the suite release. Run `python -B install.py --version` in a checkout or open `game-studio/VERSION` in your installed skills directory. Each installed specialist carries the same marker. New playtest reports record the starting release under **Review notes**.

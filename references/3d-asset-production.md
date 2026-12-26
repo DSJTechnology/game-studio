@@ -2,6 +2,8 @@
 
 Use for every major visible 3D asset. A major asset is a focal character, primary opponent, vehicle, interactive mechanism, prominent landmark or recurring object central to identity or play. Group minor variants under reviewed families and inspect them in context.
 
+Search the [private asset library](asset-library.md) for a suitable starting point. Choose a tool per task and compare reimported geometry and motion under matched conditions. Keep the source revision and record new findings for the next user of that asset.
+
 ## Establish the contract
 
 For organic characters, follow the [performance proof](character-scenes.md#prove-one-character-under-the-hardest-camera) before building a shared roster. Reject toy-like anatomy, segmented bodies, stiff hands and painted-on expressions when they miss the target, including on fully custom meshes. Confirm exported UVs, maps, skin weights, expressions and clips survive the exact runtime import path. If it only supports rigid pieces or vertex colors, repair or replace that path before relying on it for a high-fidelity hero.

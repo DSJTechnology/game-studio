@@ -69,6 +69,20 @@ python -B $tool ./review/log.json --init
 
 Version 4 includes `core`, `contrast`, `everyday`, `pressure` and `payoff` in every production. Add `--scene impact` for featured heavy impacts and `--scene stealth` for stealth. Add `--scene character`, `--scene dialogue`, `--scene hub`, `--scene party` and `--scene loadout` as applicable. Use `--party-rpg` for the full companion RPG profile with all five added. Combine flags as needed. Select coverage from the brief. Add new applicable scenes when the scope grows.
 
+For a [playable armed hero](human-performance.md) with all six supported actions, initialize with `--armed-hero`. It combines with `--party-rpg` and `--scene character`. Keep `production.armed_hero` true and set `production.hero_actor` to the named playable character. Each of the six scenes below needs the same `actor`, its actual `control`, the usual clip and observations, and the indicated details. Give each a distinct non-overlapping interval within a recording. If only some actions exist, cover the supported ones in `character` and `impact` without enabling this full profile.
+
+Match the game's equivalents. A slow sneak and a run can cover the two gaits, automatic readiness can cover guard and an interrupted stagger can show incoming damage. Use `--scene stealth` only when play actually involves concealment or detection. When resuming an armed game with an earlier log, merge the two production flags and six scene entries from a separate fresh template, preserving the original suite version. Log the upgrade and collect the missing footage.
+
+| Player scene | Evidence to record |
+|---|---|
+| `hero_walk` and `hero_jog` | Separate clips or ranges for each gait, with `footwork` and `carry`. Verify which input reached which gait. |
+| `hero_guard` | Show `transition` from travel into readiness. |
+| `hero_hit` | Show `contact` from the player's side and `recovery`. |
+| `hero_miss` | Show `follow_through` without a target and `recovery`. |
+| `hero_hurt` | Show `damage` to the playable actor and `recovery` through the next input. |
+
+Review the recording and input trace together. The tool checks actor labels, ranges and fields. It cannot infer the actor on screen, verify the input or judge weight.
+
 Older logs remain readable for historical review. For resumed work, merge missing fields from a separate fresh template, including `interface`, `production.feel`, `production.profile`, the required scene list and each scene's fields. Keep existing additional scenes. Set `version` to 4. Preserve the original baseline, cycles, work times and real observations. Reopen unsupported or stale claims until replay. Never reinitialize over the existing log.
 
 Fill `interface.choice` and `interface.alternative` with relative image paths for the [two design studies](interface-direction.md#compare-two-directions-before-code). Explain the player decision and tradeoff in `interface.decision`. At release save the same moment from the packaged game in `interface.in_play` and another screen or feedback state in `interface.secondary`. Use four distinct images. The chosen image can double as `concept` and the in-game image as `final`. In `interface.review` describe the comparison with unrelated games, what a fresh player could infer and the retest. Keep the interface section for full productions. Earlier logs still open without it. When resuming one, copy the empty section from a fresh template and label any later studies honestly.

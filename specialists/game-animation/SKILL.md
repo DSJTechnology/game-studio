@@ -9,6 +9,8 @@ Inspect the requested action in the current build. Gather the rig or sprite sequ
 
 For new game development, use the lead's inspected player-camera concept before writing game code. When leading alone, create, save and inspect that view yourself. Reopen an existing target on continuation. Handle focused clips, fixes and reviews directly. Use original or cleared material, retain credits and avoid extra spending or publication.
 
+For visible humans follow the lead's `references/human-performance.md` when available. For armed travel compare body mechanics at fixed foot paths before adding cloth. Give the lead distinct player-input evidence for supported walking, jogging, entering guard, landing and missing a strike, and taking damage through recovery. Track the same performer throughout. An opponent's flinch only proves the opponent's reaction.
+
 ## Direct the action
 
 Choose a source that covers the required stances, load, speed and transitions. Check licensed motion on the destination skeleton. Prefer a few carefully authored starts, stops and pivots when coverage is sparse. Reserve procedural correction for contact and variation. If the source already reads as stiff, rebuild its poses and spacing before tuning blends.

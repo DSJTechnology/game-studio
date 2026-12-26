@@ -2,6 +2,16 @@
 
 All seven skills share one release number. Each entry links to the corresponding GitHub release. Use the same game brief and hardware for [side-by-side playtests](prompts/test-game-studio.md#compare-skill-versions).
 
+## v2.0.0-beta.2 — 2026-12-26
+
+[GitHub prerelease](https://github.com/DSJTechnology/game-studio/releases/tag/v2.0.0-beta.2) · [Compare with beta.1](https://github.com/DSJTechnology/game-studio/compare/v2.0.0-beta.1...v2.0.0-beta.2)
+
+- The private asset library tracks source revisions, dependencies, credits, status and verification. Start an edit from a verified fork. Reference-only records keep restricted files in place.
+- Optional NVIDIA SimReady search caches a revision-pinned directory index locally. A size-limited fetch retrieves one selected package with dependencies and notices. The public suite contains no game assets from that catalog or private projects.
+- Character and animation guidance connects anatomy, intent and equipment fit to observed movement. An optional armed-hero profile requires separate evidence of the same player walking, jogging, entering guard, hitting, missing and taking damage through recovery. Existing v4 logs remain readable.
+
+**Beta status.** Tests cover the tooling and evidence format. A complete game made with these changes still needs an independent playtest.
+
 ## v2.0.0-beta.1 — 2026-12-26
 
 [GitHub prerelease](https://github.com/DSJTechnology/game-studio/releases/tag/v2.0.0-beta.1) · [Compare with the last single-skill build](https://github.com/DSJTechnology/game-studio/compare/60b9be4...v2.0.0-beta.1)
