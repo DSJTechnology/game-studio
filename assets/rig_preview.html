@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pose review · Game Studio</title>
+<style>
+:root{color-scheme:dark;--ink:#f8f3e5;--muted:#a1aabb;--accent:#86ecd4;--line:#323948;--bg:#10131b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:24px clamp(12px,4vw,36px)}
+header,section,footer,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between}
+h1{font-size:clamp(22px,4vw,32px);letter-spacing:-1px;margin:4px 0 16px}
+small,output,.stat{font:13px/1.6 ui-monospace,Consolas,monospace;color:var(--muted);font-variant-numeric:tabular-nums}
+small{color:var(--accent);font-weight:700;letter-spacing:2px}
+button,select{border:1px solid #3c4456;border-radius:6px;padding:9px 12px;color:var(--ink);background:#202632;font:inherit;cursor:pointer}
+button:hover,select:hover,button[aria-pressed=true]{border-color:var(--accent)}
+:focus-visible{outline:2px solid #f4bc69;outline-offset:3px}
+#toggle{width:80px;font-weight:bold;background:var(--accent);color:var(--bg)}
+#stage{--surface:#212839;--grid:#ffffff07;position:relative;isolation:isolate;display:grid;place-items:center;height:clamp(292px,51vh,536px);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),var(--surface);background-position:center;background-size:24px 24px}
+#stage.light{--surface:#edebdf;--grid:#1419220b}
+canvas{image-rendering:pixelated;display:block}
+#ground{position:absolute;left:0;width:100%;height:1px;background:#85a4c053;z-index:-1}
+#pin{width:13px;height:13px;position:absolute;border:2px solid #fff;border-radius:50%;background:#ff4775;box-shadow:0 0 0 2px #131421;transform:translate(-50%,-50%)}
+aside{position:absolute;bottom:12px;right:12px;background:#10131bcc;border-radius:6px;padding:6px;color:#dde3ea;font:11px monospace;text-align:center}
+#native{margin:auto}section{padding:12px 0}
+label{display:flex;align-items:center;gap:8px;color:var(--muted)}
+#track{margin-left:auto}#joint{max-width:170px}
+input{width:100%;margin:4px 0 14px;accent-color:var(--accent);cursor:pointer}
+nav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(78px,1fr);gap:6px;overflow:auto;padding:3px}
+nav button{display:grid;justify-items:center;gap:6px;padding:6px 2px;color:var(--muted);font:12px monospace}
+nav button[aria-current=true]{color:var(--accent);border-color:var(--accent);background:#1b393d}
+footer{padding:12px 0}#counter{color:var(--ink)}
+@media(max-width:650px){#track{margin:0}aside{display:none}button,select{padding:8px}section{gap:6px}}
+</style>
+<main>
+<header><div><small>GAME STUDIO</small><h1>Pose review</h1></div><span id="summary" class="stat"></span></header>
+<div id="stage">
+  <div id="ground"></div><canvas id="view" aria-label="Scaled pose"></canvas>
+  <aside><canvas id="native" aria-label="Native resolution pose"></canvas>1×</aside>
+  <div id="pin" hidden></div>
+</div>
+<section>
+  <button id="toggle">Pause</button>
+  <button id="prev" aria-label="Previous pose">◀</button><button id="next" aria-label="Next pose">▶</button>
+  <select id="speed" aria-label="Playback speed"><option value=".25">¼ speed</option><option value=".5">½ speed</option><option value="1" selected>1× speed</option></select>
+  <label id="track">Track <select id="joint"><option value="">No joint</option></select></label>
+  <button id="light" aria-pressed="false">Light ground</button>
+</section>
+<input id="time" type="range" min="0" step="1" value="0" aria-label="Simulation tick">
+<nav id="strip" aria-label="Select pose"></nav>
+<footer><output id="counter"></output><output id="pos"></output></footer>
+</main>
+<script type="application/json" id="data">__SPRITE_DATA__</script>
+<script>
+const $=id=>document.getElementById(id);
+const {frames,origin,tick_rate:hz,duration_ticks:lengthTicks}=JSON.parse($('data').textContent);
+const [,,w,h]=frames[0].rect;
+const image=new Image(), buttons=[];
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, tick=0, index=-1, last=0;
+function paint(canvas, frame) {
+  canvas.width=w;
+  canvas.height=h;
+  canvas.getContext('2d').drawImage(image,...frame.rect,0,0,w,h);
+}
+function scale() {
+  const stage=$('stage'), view=$('view');
+  const available=Math.min((stage.clientWidth-12)/w,(stage.clientHeight-12)/h);
+  const zoom=available>=1?Math.floor(available):available;
+  view.style.width=w*zoom+'px';
+  view.style.height=h*zoom+'px';
+  $('ground').style.top=view.offsetTop+(origin[1]+1)*zoom+'px';
+  $('native').parentElement.hidden=w>128||h>128||stage.clientWidth-w*zoom < 2*(w+48);
+  $('summary').textContent=w+' × '+h+' px  ·  '+frames.length+' poses  ·  '+hz+' Hz';
+  placePin();
+}
+function placePin() {
+  const name=$('joint').value, joints=frames[index].joints, view=$('view');
+  const pin=$('pin'), point=Object.hasOwn(joints,name)?joints[name]:null;
+  pin.hidden=!point;
+  $('pos').textContent=point?'X '+point[0]+'  Y '+point[1]+'  Z '+point[2].toFixed(1):name?'Absent in this pose':'';
+  if(point) {
+    pin.style.left=view.offsetLeft+(point[0]+.5)*view.clientWidth/w+'px';
+    pin.style.top=view.offsetTop+(point[1]+.5)*view.clientHeight/h+'px';
+  }
+}
+function display() {
+  const t=Math.floor(tick);
+  const i=frames.findIndex(f=>t<f.start_tick+f.duration_ticks);
+  if(index!==i) {
+    if(index>=0) buttons[index].removeAttribute('aria-current');
+    index=i;
+    buttons[i].setAttribute('aria-current','true');
+    paint($('view'), frames[i]);
+    paint($('native'), frames[i]);
+    placePin();
+  }
+  $('time').value=t;
+  $('counter').textContent='Pose '+(i+1)+' / '+frames.length+'   ·   Tick '+t+' / '+(lengthTicks-1)+'   ·   '+Math.round(t*1000/hz)+' ms';
+}
+function play(on) {
+  playing=on;
+  last=performance.now();
+  $('toggle').textContent=playing?'Pause':'Play';
+}
+function seek(t) { play(false); tick=t; display(); }
+function step(delta) { seek(frames[(index+delta+frames.length)%frames.length].start_tick); }
+function loop(now) {
+  if(playing) {
+    tick=(tick+Math.max(0,now-last)*hz*Number($('speed').value)/1000)%lengthTicks;
+    display();
+  }
+  last=now;
+  requestAnimationFrame(loop);
+}
+image.onload=()=>{
+  frames.forEach((f,i)=>{
+    const b=document.createElement('button'), thumb=document.createElement('canvas');
+    paint(thumb,f);
+    const zoom=Math.min(68/w,72/h);
+    thumb.style.width=w*zoom+'px';
+    thumb.style.height=h*zoom+'px';
+    b.append(thumb, String(i+1).padStart(2,'0')+' · '+f.duration_ticks+'t');
+    b.onclick=()=>seek(f.start_tick);
+    $('strip').appendChild(b);
+    buttons.push(b);
+  });
+  const names=new Set(frames.flatMap(f=>Object.keys(f.joints)));
+  for(const name of names) $('joint').add(new Option(name,name));
+  $('joint').onchange=placePin;
+  $('light').onclick=()=>{ $('light').setAttribute('aria-pressed', String($('stage').classList.toggle('light'))); };
+  $('prev').onclick=()=>step(-1);
+  $('next').onclick=()=>step(1);
+  $('toggle').onclick=()=>play(!playing);
+  $('time').max=lengthTicks-1;
+  $('time').oninput=()=>seek(Number($('time').value));
+  display(); scale(); play(playing);
+  window.addEventListener('resize',scale);
+  requestAnimationFrame(loop);
+};
+image.src='data:image/png;base64,__SPRITE_PNG__';
+</script>
+</html>

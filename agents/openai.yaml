@@ -1,0 +1,7 @@
+interface:
+  display_name: "Game Studio"
+  short_description: "Build, polish, playtest, and deliver a complete video game"
+  default_prompt: "Use $game-studio to plan a full production day, compare two player-view interface designs before coding, and deliver a polished game after at least ten verified improvements and uncoached playtests from first use through the final payoff."
+
+policy:
+  allow_implicit_invocation: true
