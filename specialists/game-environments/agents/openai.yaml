@@ -1,0 +1,7 @@
+interface:
+  display_name: "Game Environments"
+  short_description: "Build, light and profile playable worlds in 2D and 3D"
+  default_prompt: "Use $game-environments to clarify the route through my level and check the lighting in motion."
+
+policy:
+  allow_implicit_invocation: true

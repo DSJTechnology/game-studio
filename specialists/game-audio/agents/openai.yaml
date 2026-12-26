@@ -1,0 +1,7 @@
+interface:
+  display_name: "Game Audio"
+  short_description: "Produce game sound and verify the live mix"
+  default_prompt: "Use $game-audio to make impacts distinct and test whether warnings survive the busiest fight."
+
+policy:
+  allow_implicit_invocation: true

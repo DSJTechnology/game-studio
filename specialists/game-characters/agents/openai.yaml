@@ -1,0 +1,7 @@
+interface:
+  display_name: "Game Characters"
+  short_description: "Build and verify game characters, rigs and equipment"
+  default_prompt: "Use $game-characters to refine my main character’s silhouette, grip and deformation in the playable build."
+
+policy:
+  allow_implicit_invocation: true

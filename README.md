@@ -1,20 +1,44 @@
 # Game Studio
 
-A Codex skill for building and playtesting original 2D and 3D games from a single brief. It guides Codex through concept art, a playable first build, asset production, game feel, testing and delivery.
+Seven Codex skills for building and playtesting original 2D and 3D games. Start with `$game-studio` for a whole game. It selects the relevant specialists, integrates their work and owns the final playable build. Call a specialist directly for a focused change.
 
 [Production workflow](SKILL.md) · [Game feel](references/immersion.md) · [Release checks](references/quality-cycles.md) · [Download ZIP](https://github.com/DSJTechnology/game-studio/archive/refs/heads/main.zip)
 
 ## Install
 
-Clone the skill into your Codex skills directory. This command works in PowerShell, Bash and Zsh with the default Codex home.
+From a workspace outside your Codex skills folder, run these commands with Python 3.11 or newer. Use `python3` if that is your Python command.
 
 ```sh
-git clone https://github.com/DSJTechnology/game-studio.git "$HOME/.codex/skills/game-studio"
+git clone https://github.com/DSJTechnology/game-studio.git
+cd game-studio
+python -B install.py
 ```
 
-If you use a custom `CODEX_HOME`, put the folder under its `skills` directory instead. For a manual install, extract the ZIP and rename `game-studio-main` to `game-studio`. Check that `SKILL.md` sits directly inside that folder. Restart Codex to pick up the skill.
+The installer creates seven sibling folders in `$CODEX_HOME/skills`, defaulting to `~/.codex/skills`. Restart Codex and open a new chat. For a ZIP download, extract the repository and run `python -B install.py` inside it. Use `--skills-dir PATH` to choose a different skills directory. The installer copies local files only. Engines and asset libraries are separate.
 
-To update a Git installation, run `git pull --ff-only` from the installed skill directory.
+To update, run the following from your checkout. If you previously cloned this repository directly into `~/.codex/skills/game-studio`, run the same commands there. The installer leaves that checkout in place and adds its specialists alongside it.
+
+```sh
+git pull --ff-only
+python -B install.py --update --dry-run
+python -B install.py --update
+```
+
+Inspect the preview for local edits. Updates back up replaced files in a ZIP inside the destination skills directory. Extra files stay in place. A plain install refuses to overwrite differing files.
+
+## Choose a skill
+
+| Skill | Example request |
+| --- | --- |
+| [`$game-studio`](SKILL.md) | Create a complete action RPG with a consequential choice and two ways to win. |
+| [`$game-characters`](specialists/game-characters/SKILL.md) | Repair my character's shoulder deformation, hand grip and exported materials. |
+| [`$game-animation`](specialists/game-animation/SKILL.md) | Give this armored runner convincing weight through turns, stops and landings. |
+| [`$game-story`](specialists/game-story/SKILL.md) | Make the ferryman remember a promise after a party change and a reload. |
+| [`$game-combat`](specialists/game-combat/SKILL.md) | Give my boss a readable counter and test two viable builds. |
+| [`$game-environments`](specialists/game-environments/SKILL.md) | Light this flooded quarry so the escape route stays visible in a fight. |
+| [`$game-audio`](specialists/game-audio/SKILL.md) | Make a blocked hit distinct from a miss and keep warnings audible. |
+
+The coordinator shares one gameplay reference, action timing and test route. It can delegate independent work when agents are available or perform the same passes itself. The [handoff example](references/studio-team.md) follows a rescue from first input to the next visit. Each specialist can also work on its own. The shared guides and tools stay in `game-studio`.
 
 ## Try it
 
@@ -60,7 +84,7 @@ The default full-production plan budgets 4–8 hours of active work. Session len
 
 Use Python 3.11 or newer for the standalone helpers. Clip checks and capture review use FFmpeg and FFprobe. Contact sheets need FFmpeg's `drawtext` filter. The 3D inspection tools run inside Blender. Engines, exporters and generation services depend on the project and your setup.
 
-For a quick local test, run these commands from the repository root. Choose fresh output folders. Use `python3` if that is your Python command.
+To test the installer and skill layout in temporary directories, run `python -B -m unittest discover -s tests`. For a quick tool test, run these commands from the repository root. Choose fresh output folders.
 
 ```sh
 python -B scripts/inspect_environment.py --project .

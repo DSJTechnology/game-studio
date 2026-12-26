@@ -1,0 +1,7 @@
+interface:
+  display_name: "Game Animation"
+  short_description: "Direct game motion, transitions, acting and camera"
+  default_prompt: "Use $game-animation to fix my character’s stiff turns and compare the result from the gameplay camera."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Game Combat"
+  short_description: "Design and balance responsive combat encounters"
+  default_prompt: "Use $game-combat to make this encounter readable and test two different ways to win."
+
+policy:
+  allow_implicit_invocation: true

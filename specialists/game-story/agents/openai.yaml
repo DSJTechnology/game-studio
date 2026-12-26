@@ -1,0 +1,7 @@
+interface:
+  display_name: "Game Story"
+  short_description: "Write playable choices, dialogue and lasting consequences"
+  default_prompt: "Use $game-story to make a companion’s promise matter on a later visit and test both choices."
+
+policy:
+  allow_implicit_invocation: true
