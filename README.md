@@ -2,7 +2,13 @@
 
 Seven Codex skills for building and playtesting original 2D and 3D games. Start with `$game-studio` for a whole game. It selects the relevant specialists, integrates their work and owns the final playable build. Call a specialist directly for a focused change.
 
-[Production workflow](SKILL.md) · [Game feel](references/immersion.md) · [Release checks](references/quality-cycles.md) · [Download ZIP](https://github.com/DSJTechnology/game-studio/archive/refs/heads/main.zip)
+[Releases](https://github.com/DSJTechnology/game-studio/releases) · [Changelog](CHANGELOG.md) · [Production workflow](SKILL.md) · [Game feel](references/immersion.md) · [Release checks](references/quality-cycles.md)
+
+## Which version am I using?
+
+The [VERSION](VERSION) file identifies the suite release. Run `python -B install.py --version` in a checkout or open `game-studio/VERSION` in your installed skills directory. Each installed specialist carries the same marker. New playtest reports record the starting release under **Review notes**.
+
+For a repeatable test, download the source ZIP from a [specific release](https://github.com/DSJTechnology/game-studio/releases) and follow the installation steps below. A checkout of `main` may contain changes since the last tag. Use `git describe --tags --always --dirty` to identify its exact revision.
 
 ## Install
 

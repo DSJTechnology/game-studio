@@ -59,6 +59,8 @@ Track coverage separately from the cycle count. Give each applicable area a focu
 
 Keep the review folder outside shipped content. Use a fresh folder for a new production and reopen it when resuming. Initialize the bundled log once. An existing project log with equivalent records can serve the same purpose. Avoid duplicate bookkeeping.
 
+New logs record the suite release in `studio_version` at initialization. The numeric `version` identifies the review format. Keep the initial release unchanged when resuming and record any mid-project upgrade in `milestones`. Leave the release unknown on historical logs without evidence.
+
 ```powershell
 $studio = Join-Path $HOME '.codex/skills/game-studio'
 $tool = Join-Path $studio 'scripts/review_cycles.py'

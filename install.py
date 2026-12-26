@@ -8,6 +8,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
+SUITE_VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 ROLES = ("characters", "animation", "story", "combat", "environments", "audio")
 
 
@@ -26,6 +27,7 @@ def sources():
             if not src.is_file() or src.resolve() != src:
                 raise ValueError(f"Missing or linked resource {src}")
             yield Path(name) / rel, src
+        yield Path(name) / "VERSION", ROOT / "VERSION"
 
 
 def preflight(dest, update):
@@ -65,7 +67,7 @@ def install(dest, update=False, dry_run=False):
     dest = dest.expanduser().resolve()
     changes = preflight(dest, update)
     if not changes:
-        print(f"Game Studio is up to date in {dest}")
+        print(f"Game Studio {SUITE_VERSION} is up to date in {dest}")
         return
     for rel, _ in changes:
         print("Update" if (dest / rel).exists() else "Add", rel)
@@ -86,11 +88,12 @@ def install(dest, update=False, dry_run=False):
         with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as temp:
             temp.write(src.read_bytes())
         Path(temp.name).replace(target)
-    print(f"Installed Game Studio and six specialists in {dest}. Restart Codex to refresh discovery.")
+    print(f"Installed Game Studio {SUITE_VERSION} and six specialists in {dest}. Restart Codex to refresh discovery.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version=f"Game Studio {SUITE_VERSION}")
     home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
     parser.add_argument("--skills-dir", type=Path, default=home / "skills",
                         help="Destination skills directory, defaults to CODEX_HOME/skills")

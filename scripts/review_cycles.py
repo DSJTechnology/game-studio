@@ -83,7 +83,10 @@ def blank(scenes=(), party_rpg=False):
                       critique="", retest="", early_review="", mix="live", silence_reason="",
                       feel={**dict.fromkeys(FEEL, ""), "verified": False},
                       profile=profile, required=required, scenes=moments)
-    return dict(version=VERSION, game="", concept="", baseline="", final="", cycles=[],
+    marker = Path(__file__).resolve().parents[1] / "VERSION"
+    studio_version = marker.read_text(encoding="utf-8").strip() if marker.is_file() else None
+    return dict(version=VERSION, studio_version=studio_version,
+                game="", concept="", baseline="", final="", cycles=[],
                 interface=dict.fromkeys((*INTERFACE_FRAMES, "decision", "review"), ""),
                 production=production, passes=dict.fromkeys(PASSES, ""),
                 **dict.fromkeys(NOTES, ""), next="")
@@ -389,6 +392,9 @@ def check(log, path):
         production += f'<details><summary>Open evidence checks ({len(problems)})</summary><ul>{diagnostics}</ul></details>'
     note_html = "".join(f"<p><strong>{label}</strong>{escape(notes[k]) or 'Pending'}</p>"
                         for k, label in NOTES.items())
+    if log.get("studio_version"):
+        note_html = (f"<p><strong>Game Studio at start</strong>{escape(str(log['studio_version']))}</p>"
+                     + note_html)
     if log.get("next"):
         note_html += f"<p><strong>Next action</strong>{escape(str(log['next']))}</p>"
     summary = f"{count} documented cycles · minimum {MINIMUM}"

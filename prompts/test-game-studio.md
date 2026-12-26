@@ -31,6 +31,6 @@ Record the first moment that pulled you out of the game and what happened on scr
 
 ## Compare skill versions
 
-For a fresh creativity test, run the prompt unchanged. For a closer comparison, use separate empty projects and append the same saved design to each run. Hold the engine, device, model, reasoning setting, asset access and time budget constant. Record the skill revision and compare the same moments in the uncut footage. A single score is a personal judgment, and runs can vary.
+For a fresh creativity test, run the prompt unchanged. For a closer comparison, use separate empty projects and append the same saved design to each run. Hold the engine, device, model, reasoning setting, asset access and time budget constant. Compare `studio_version` in the review logs and the same moments in the uncut footage. For work between releases, record the Git revision and any local changes too. A single score is a personal judgment, and runs can vary.
 
 For a genre-specific version, use the [60-second action RPG prompt](60-second-action-rpg.md).
