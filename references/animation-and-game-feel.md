@@ -23,6 +23,8 @@ For a puzzle swap, the same beats can be pickup, preview, settle and chain resol
 
 ## Motion and contact
 
+For animated characters use [motion direction](motion-direction.md) to choose a viable source, block distinctive performances and diagnose the first stage where the motion degrades. Compare behavior across two actions. For planted feet or prop contacts [measure the full support interval](motion-direction.md#measure-a-whole-plant) when sampling is available. Recheck what the camera shows even if slip measures zero.
+
 Build an action list from what players actually do. Cover entry, hold, commit, miss, damage, interruption and return to control. Include ordinary world interactions such as handling gear, opening a door, using a potion or starting a conversation. Assign each a change in pose or object motion, timing, feedback cue and audible detail where meaningful. For [character performances](character-scenes.md), inspect the actor and the recipient together at normal speed. Use shared clips only when their timing and intent fit.
 
 For physical [sound effects](foley.md), pass the actual contact position, material, relative speed and event identity to audio alongside VFX. An animation marker can propose contact. Check that the surface is there before firing a step, splash or impact. Test the same motion with a missed contact.

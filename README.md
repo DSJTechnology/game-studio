@@ -41,9 +41,10 @@ The default full-production plan budgets 4–8 hours of active work. Session len
 | Area | Start here |
 | --- | --- |
 | Direction | [Engine selection](references/engine-selection.md), [concept art](references/concept-art.md), [interface design](references/interface-direction.md) |
-| Art and motion | [3D assets](references/3d-asset-production.md), [2D assets](references/2d-asset-production.md), [pixel rigs](references/pixel-rig.md), [animation](references/animation-and-game-feel.md) |
+| Art and motion | [3D assets](references/3d-asset-production.md), [2D assets](references/2d-asset-production.md), [pixel rigs](references/pixel-rig.md), [animation](references/animation-and-game-feel.md), [motion direction](references/motion-direction.md) |
 | Player experience | [Combat](references/combat-design.md), [story and voice](references/story-and-voice.md), [party RPGs](references/party-rpg.md), [loot and loadouts](references/items-and-loadouts.md) |
 | Sound and world | [Foley](references/foley.md), [UI and audio](references/ui-and-audio.md), [environments](references/environments-and-rendering.md) |
+| Acting and continuity | [Direct a scene](references/character-scenes.md), [compare story routes](scripts/check_story_routes.py), [measure planted contacts](scripts/check_contacts.py) |
 | Testing | [Playtesting and release](references/playtesting-and-release.md), [multiplayer](references/multiplayer.md), [review log and report](references/quality-cycles.md) |
 
 Use Python 3.11 or newer for the standalone helpers. Clip checks and capture review use FFmpeg and FFprobe. Contact sheets need FFmpeg's `drawtext` filter. The 3D inspection tools run inside Blender. Engines, exporters and generation services depend on the project and your setup.
